@@ -5,95 +5,259 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0A2A30">
 <title>Snaptide · Foto live dari kamera ke HP tamu</title>
-<meta name="description" content="Snaptide: foto dari kamera langsung masuk ke Google Drive Anda dan tampil di HP tamu lewat QR code. Untuk fotografer wedding dan acara.">
+<meta name="description" content="Snaptide: foto dari kamera langsung masuk ke Google Drive Anda dan tampil di HP tamu lewat QR code. Untuk fotografer wedding dan acara di Indonesia.">
+<meta property="og:title" content="Snaptide · Foto live dari kamera ke HP tamu">
+<meta property="og:description" content="Jepret di kamera, langsung tampil di HP tamu. Gratis 7 hari.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--laut:#0A2A30;--teal:#0E3B43;--buih:#BFE3E6;--aksen:#2BB3A3;--bg:#F3F6F6;--ink:#0D1F22;--mut:#4F6467;--card:#fff;--line:#D3E0E1}
+:root{--laut:#0A2A30;--teal:#0E3B43;--buih:#BFE3E6;--aksen:#2BB3A3;--aksen2:#7FE0D3;--bg:#F4F7F7;--ink:#0D1F22;--mut:#55696C;--card:#fff;--line:#DCE6E7}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-.w{max-width:1040px;margin:0 auto;padding:0 18px}
-header{background:var(--laut);color:#fff;padding:22px 0 56px}
-nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:44px}
-.logo{font:700 22px Georgia,serif;letter-spacing:.01em}
-.hero{display:grid;gap:34px;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:center}
-@media(max-width:760px){.hero{grid-template-columns:1fr}}
-h1{font:600 clamp(34px,6vw,54px)/1.05 Georgia,serif;margin:0 0 16px}
-.lead{color:var(--buih);font-size:18px;max-width:52ch;margin:0 0 26px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 22px;border-radius:14px;font-weight:700;text-decoration:none;background:var(--aksen);color:#04211f}
-.btn.ol{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.45);margin-left:8px}
-.kecil{font-size:13px;color:var(--buih);margin-top:12px}
-.hp{background:#06181b;border-radius:34px;padding:14px;max-width:300px;margin:0 auto;box-shadow:0 30px 60px rgba(0,0,0,.35)}
-.layar{background:#F3F6F6;border-radius:24px;overflow:hidden;color:var(--ink)}
-.layar .h{background:var(--teal);color:#fff;padding:14px}
-.layar .h b{font:600 20px Georgia,serif;display:block}
-.layar .h span{font-size:11px;color:var(--buih)}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:6px}
-.grid i{aspect-ratio:1;border-radius:6px;display:block}
-section{padding:54px 0}
-h2{font:600 clamp(26px,4vw,36px)/1.15 Georgia,serif;margin:0 0 22px}
-.langkah{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
-.langkah div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
-.langkah b{display:block;font-size:17px;margin-bottom:4px}
-.langkah p{margin:0;color:var(--mut)}
-.paket{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
-.paket div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
-.paket .top{border:2px solid var(--aksen)}
-.paket h3{margin:0;font-size:16px;color:var(--mut);font-weight:600}
-.paket .rp{font:700 28px Georgia,serif;margin:6px 0 2px}
-.paket p{margin:0;color:var(--mut);font-size:14px}
-.bayar{background:var(--teal);color:#fff;border-radius:18px;padding:24px;margin-top:22px}
-.bayar p{margin:6px 0;color:var(--buih)}
-.bayar strong{color:#fff}
-footer{background:var(--laut);color:var(--buih);padding:26px 0;font-size:13px;text-align:center}
-a:focus-visible{outline:3px solid var(--aksen);outline-offset:3px}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.w{max-width:1080px;margin:0 auto;padding:0 20px}
+h1,h2,.serif{font-family:Fraunces,Georgia,serif;font-weight:600;letter-spacing:-.01em}
+a{color:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 24px;border-radius:14px;font-weight:700;font-size:16px;text-decoration:none;background:var(--aksen);color:#03201d;border:0;transition:transform .15s,background .15s}
+.btn:hover{background:var(--aksen2);transform:translateY(-1px)}
+.btn.ol{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.4)}
+.btn.ol:hover{background:rgba(255,255,255,.08)}
+.btn svg{width:20px;height:20px;flex:none}
+a:focus-visible,.btn:focus-visible{outline:3px solid var(--aksen2);outline-offset:3px}
+
+/* Header */
+.top{position:sticky;top:0;z-index:5;background:rgba(10,42,48,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.06)}
+.top .w{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font:700 21px Fraunces,Georgia,serif}
+.logo i{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--aksen2),var(--aksen));display:grid;place-items:center}
+.logo i::after{content:"";width:12px;height:12px;border-radius:50%;border:2.5px solid var(--laut)}
+.top nav{display:flex;gap:24px;align-items:center}
+.top nav a{color:var(--buih);text-decoration:none;font-weight:500;font-size:15px}
+.top nav a:hover{color:#fff}
+.top .btn{min-height:42px;padding:0 16px;font-size:14px;border-radius:11px}
+@media(max-width:700px){.top nav a:not(.btn){display:none}}
+
+/* Hero */
+.hero{background:radial-gradient(1000px 500px at 85% 10%,#14525B 0%,transparent 60%),var(--laut);color:#fff;padding:56px 0 80px;overflow:hidden}
+.hero .w{display:grid;gap:48px;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:center}
+@media(max-width:820px){.hero .w{grid-template-columns:1fr;gap:44px}.hero{padding:36px 0 56px}}
+.pil{display:inline-flex;align-items:center;gap:8px;padding:6px 12px 6px 8px;border-radius:999px;background:rgba(43,179,163,.16);color:var(--aksen2);font-size:13px;font-weight:600;margin-bottom:18px}
+.pil b{width:8px;height:8px;border-radius:50%;background:#ff5a5f;box-shadow:0 0 0 4px rgba(255,90,95,.2);animation:p 1.6s infinite}@keyframes p{50%{opacity:.35}}
+h1{font-size:clamp(36px,6.4vw,60px);line-height:1.04;margin:0 0 18px}
+h1 em{font-style:normal;color:var(--aksen2)}
+.lead{color:#CFE7E9;font-size:clamp(16px,2.2vw,18px);max-width:50ch;margin:0 0 28px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+@media(max-width:480px){.cta .btn{width:100%}}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:20px;color:var(--buih);font-size:14px}
+.meta span::before{content:"✓";color:var(--aksen2);font-weight:700;margin-right:6px}
+
+/* Phone */
+.hp{position:relative;width:min(290px,78vw);margin:0 auto;background:#041214;border-radius:40px;padding:12px;box-shadow:0 40px 80px rgba(0,0,0,.45),inset 0 0 0 2px #1d3a3f;transform:rotate(2deg)}
+.hp::before{content:"";position:absolute;top:20px;left:50%;width:84px;height:22px;margin-left:-42px;background:#041214;border-radius:12px;z-index:2}
+.layar{background:#F3F6F6;border-radius:30px;overflow:hidden;color:var(--ink)}
+.layar .h{background:var(--teal);color:#fff;padding:44px 16px 16px}
+.layar .h small{font-size:10px;letter-spacing:.18em;color:var(--buih)}
+.layar .h b{display:block;font:600 20px/1.15 Fraunces,Georgia,serif;margin:4px 0 6px}
+.layar .h span{font-size:11px;color:var(--buih);display:flex;align-items:center;gap:6px}
+.layar .h span::before{content:"";width:6px;height:6px;border-radius:50%;background:#ff5a5f}
+.g{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:5px}
+.g i{aspect-ratio:1;border-radius:7px;display:block}
+.g i:first-child{grid-column:span 2;grid-row:span 2;position:relative}
+.g i:first-child::after{content:"BARU";position:absolute;top:8px;left:8px;background:#ff5a5f;color:#fff;font:700 9px/1 "Plus Jakarta Sans",sans-serif;padding:4px 6px;border-radius:5px;letter-spacing:.08em}
+.toast{position:absolute;left:-28px;bottom:70px;background:#fff;color:var(--ink);border-radius:14px;padding:10px 14px;font-size:13px;font-weight:600;box-shadow:0 14px 30px rgba(0,0,0,.25);display:flex;gap:10px;align-items:center;transform:rotate(-2deg)}
+.toast i{width:28px;height:28px;border-radius:8px;background:#E3F6F3;display:grid;place-items:center;color:var(--aksen);font-style:normal}
+@media(max-width:400px){.toast{left:-6px}}
+
+/* Brands */
+.brand{background:var(--card);border-bottom:1px solid var(--line)}
+.brand .w{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 34px;padding-top:22px;padding-bottom:22px;color:var(--mut);font-size:14px}
+.brand b{font-weight:700;color:#2C4245;font-size:17px;letter-spacing:.06em}
+
+section{padding:76px 0}
+@media(max-width:700px){section{padding:56px 0}}
+.kp{color:var(--aksen);font-weight:700;font-size:14px;margin:0 0 8px}
+h2{font-size:clamp(28px,4.4vw,40px);line-height:1.1;margin:0 0 14px}
+.sub{color:var(--mut);max-width:58ch;margin:0 0 36px;font-size:17px}
+
+/* Steps */
+.langkah{display:grid;gap:16px;grid-template-columns:repeat(4,minmax(0,1fr));counter-reset:n}
+@media(max-width:900px){.langkah{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.langkah{grid-template-columns:1fr}}
+.langkah article{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;counter-increment:n}
+.langkah article::before{content:counter(n);display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:#E3F6F3;color:var(--teal);font:700 17px Fraunces,Georgia,serif;margin-bottom:14px}
+.langkah h3{margin:0 0 6px;font-size:17px}
+.langkah p{margin:0;color:var(--mut);font-size:15px}
+
+/* Features */
+.fitur{background:var(--laut);color:#fff}
+.fitur .sub{color:var(--buih)}
+.fg{display:grid;gap:14px;grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:820px){.fg{grid-template-columns:1fr}}
+.fg article{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:22px}
+.fg h3{margin:0 0 6px;font-size:17px}
+.fg p{margin:0;color:#B7D3D6;font-size:15px}
+
+/* Pricing */
+.paket{display:grid;gap:16px;grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch}
+@media(max-width:960px){.paket{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.paket{grid-template-columns:1fr}}
+.pk{position:relative;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;display:flex;flex-direction:column}
+.pk.top3{border:2px solid var(--aksen);box-shadow:0 18px 40px rgba(14,59,67,.12)}
+.pk .tag{position:absolute;top:-12px;left:22px;background:var(--aksen);color:#03201d;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px}
+.pk h3{margin:0;font-size:15px;color:var(--mut);font-weight:600}
+.pk .rp{font:700 34px/1.1 Fraunces,Georgia,serif;margin:10px 0 2px}
+.pk .rp small{font:500 15px "Plus Jakarta Sans",sans-serif;color:var(--mut)}
+.pk .ket{color:var(--mut);font-size:14px;margin:0 0 18px;min-height:1.4em}
+.pk .hemat{color:var(--aksen);font-weight:700}
+.pk .btn{margin-top:auto;min-height:48px;font-size:15px;background:#E3F6F3;color:var(--teal)}
+.pk.top3 .btn{background:var(--aksen);color:#03201d}
+.pk .btn:hover{background:var(--aksen2);color:#03201d}
+
+/* Payment */
+.bayar{margin-top:28px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;display:grid;gap:22px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}
+@media(max-width:760px){.bayar{grid-template-columns:1fr}}
+.bayar h3{margin:0 0 12px;font-size:19px}
+.bayar ol{margin:0;padding-left:22px;color:var(--mut)}
+.bayar li{margin:6px 0}
+.bayar li b{color:var(--ink)}
+.rek{background:var(--laut);color:#fff;border-radius:16px;padding:20px}
+.rek small{color:var(--buih);font-size:13px}
+.rek .no{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:4px 0 2px}
+.rek .no b{font:700 clamp(22px,4vw,26px) "Plus Jakarta Sans",sans-serif;letter-spacing:.04em}
+.rek button{font:600 13px "Plus Jakarta Sans",sans-serif;background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:9px;padding:0 12px;min-height:38px;cursor:pointer}
+.rek .an{color:var(--buih);font-size:14px;margin-bottom:16px}
+.rek .btn{width:100%;background:#25D366;color:#062b14}
+.rek .btn:hover{background:#4be082}
+
+/* FAQ */
+.faq{max-width:760px}
+details{background:var(--card);border:1px solid var(--line);border-radius:16px;margin:0 0 10px;padding:0 20px}
+summary{cursor:pointer;list-style:none;min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:14px;font-weight:600}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:22px;color:var(--aksen);flex:none}
+details[open] summary::after{content:"–"}
+details p{margin:0 0 18px;color:var(--mut)}
+
+.akhir{background:linear-gradient(135deg,var(--teal),var(--laut));color:#fff;border-radius:24px;padding:40px 28px;text-align:center}
+.akhir h2{margin-bottom:10px}
+.akhir p{color:var(--buih);margin:0 0 24px}
+footer{color:var(--mut);font-size:13px;text-align:center;padding:30px 0 40px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<header><div class="w">
-  <nav><span class="logo">Snaptide</span></nav>
-  <div class="hero">
-    <div>
-      <h1>Jepret di kamera, langsung tampil di HP tamu.</h1>
-      <p class="lead">Colok kamera ke HP Android dengan satu kabel. Setiap foto masuk ke Google Drive Anda sendiri, dan tamu melihatnya lewat QR code tanpa install apa pun.</p>
-      <a class="btn" href="Snaptide.apk" download>Unduh aplikasi (Android)</a><a class="btn ol" href="#paket">Lihat paket</a>
-      <p class="kecil" id="ver">Versi 0.9.3 · Gratis 7 hari untuk dicoba.</p>
+<div class="top"><div class="w">
+  <a class="logo" href="#"><i></i>Snaptide</a>
+  <nav><a href="#cara">Cara kerja</a><a href="#paket">Paket</a><a href="#faq">Tanya jawab</a><a class="btn" href="Snaptide.apk" download>Unduh</a></nav>
+</div></div>
+
+<header class="hero"><div class="w">
+  <div>
+    <div class="pil"><b></b>Foto live untuk wedding &amp; acara</div>
+    <h1>Jepret di kamera, <em>langsung tampil</em> di HP tamu.</h1>
+    <p class="lead">Colok kamera ke HP Android dengan satu kabel. Setiap foto masuk ke Google Drive Anda sendiri, dan tamu melihatnya lewat QR code tanpa install apa pun.</p>
+    <div class="cta">
+      <a class="btn" href="Snaptide.apk" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Unduh aplikasi Android</a>
+      <a class="btn ol" href="#paket">Lihat paket</a>
     </div>
+    <div class="meta"><span>Gratis 7 hari</span><span>Foto milik Anda</span><span id="ver">Versi 0.9.3</span></div>
+  </div>
+  <div style="position:relative">
     <div class="hp" aria-hidden="true"><div class="layar">
-      <div class="h"><span>FOTO LIVE</span><b>Resepsi Andi &amp; Nurul</b></div>
-      <div class="grid" id="ilus"></div>
+      <div class="h"><small>FOTO LIVE</small><b>Resepsi Andi &amp; Nurul</b><span>128 foto · diperbarui barusan</span></div>
+      <div class="g" id="ilus"></div>
     </div></div>
+    <div class="toast" aria-hidden="true"><i>✓</i>Foto baru terkirim · 4 dtk</div>
   </div>
 </div></header>
+
+<div class="brand"><div class="w"><span>Bisa dengan kamera</span><b>SONY</b><b>CANON</b><b>NIKON</b><b>FUJIFILM</b></div></div>
+
 <main>
-<section><div class="w">
-  <h2>Cara kerjanya</h2>
+<section id="cara"><div class="w">
+  <p class="kp">Cara kerja</p>
+  <h2>Siap dalam 4 langkah</h2>
+  <p class="sub">Tidak perlu laptop, tidak perlu server. Cukup HP Android, kabel USB, dan akun Google Anda.</p>
   <div class="langkah">
-    <div><b>1 · Colok kamera</b><p>Sony, Canon, Nikon, Fujifilm lewat kabel USB ke HP Android.</p></div>
-    <div><b>2 · Mulai Live</b><p>Foto otomatis diperkecil dan dikirim ke folder acara di Google Drive Anda.</p></div>
-    <div><b>3 · Tamu pindai QR</b><p>Galeri terbuka di HP tamu, bisa simpan foto, dan bisa tampil di TV atau tablet.</p></div>
-    <div><b>4 · Seleksi</b><p>Foto gelap atau salah bisa dihapus dari HP sebelum dilihat tamu.</p></div>
+    <article><h3>Colok kamera</h3><p>Sambungkan kamera ke HP Android dengan kabel USB.</p></article>
+    <article><h3>Mulai Live</h3><p>Foto otomatis diperkecil dan dikirim ke folder acara di Google Drive Anda.</p></article>
+    <article><h3>Tamu pindai QR</h3><p>Galeri terbuka di HP tamu, langsung bisa disimpan ke galeri HP.</p></article>
+    <article><h3>Seleksi</h3><p>Foto gelap atau salah bisa dihapus dari HP sebelum dilihat tamu.</p></article>
   </div>
 </div></section>
-<section id="paket" style="padding-top:0"><div class="w">
-  <h2>Paket</h2>
-  <div class="paket">
-    <div><h3>Coba</h3><div class="rp">Gratis</div><p>7 hari</p></div>
-    <div><h3>1 bulan</h3><div class="rp">Rp 300rb</div><p>per bulan</p></div>
-    <div class="top"><h3>3 bulan</h3><div class="rp">Rp 800rb</div><p>hemat Rp 100rb</p></div>
-    <div><h3>1 tahun</h3><div class="rp">Rp 3jt</div><p>hemat Rp 600rb</p></div>
+
+<section class="fitur"><div class="w">
+  <p class="kp" style="color:var(--aksen2)">Kenapa Snaptide</p>
+  <h2>Dibuat untuk fotografer di lapangan</h2>
+  <p class="sub">Tahan sinyal putus, kabel tercabut, dan acara berjam-jam.</p>
+  <div class="fg">
+    <article><h3>Foto tetap milik Anda</h3><p>Semua foto tersimpan di Google Drive Anda sendiri, bukan di server orang lain.</p></article>
+    <article><h3>Tidak hilang saat sinyal putus</h3><p>Foto mengantre di HP dan terkirim sendiri begitu internet kembali.</p></article>
+    <article><h3>Tersambung ulang otomatis</h3><p>Kabel tercabut atau kamera mati? Begitu tersambung lagi, Live jalan terus.</p></article>
+    <article><h3>Simpan ke HP tamu</h3><p>Tamu menekan satu tombol, foto masuk ke galeri HP mereka. Tidak perlu aplikasi Drive.</p></article>
+    <article><h3>Mode layar TV &amp; tablet</h3><p>Tampilkan foto terbaru besar-besar di layar acara, berganti otomatis.</p></article>
+    <article><h3>Ringan &amp; tajam</h3><p>Foto dikirim sekitar 700 KB – 1 MB: cepat dibuka tamu, tetap tajam.</p></article>
   </div>
+</div></section>
+
+<section id="paket"><div class="w">
+  <p class="kp">Paket</p>
+  <h2>Harga sederhana, tanpa biaya tersembunyi</h2>
+  <p class="sub">Satu lisensi untuk satu akun Google vendor. Mulai dengan gratis 7 hari.</p>
+  <div class="paket" id="paketList"></div>
+
   <div class="bayar">
-    <p><strong>Cara berlangganan</strong></p>
-    <p>Transfer ke <strong>SeaBank 901539791010</strong> a.n. <strong>M. Isra Hasan</strong>.</p>
-    <p>Kirim bukti transfer dan Gmail yang dipakai untuk Google Drive ke WhatsApp <strong>0823-5784-2732</strong>. Kunci lisensi dikirim balik lewat WhatsApp.</p>
-    <p><a class="btn" style="margin-top:10px" href="https://wa.me/6282357842732?text=Halo%2C%20saya%20mau%20coba%20Snaptide.">Chat WhatsApp</a></p>
+    <div>
+      <h3>Cara berlangganan</h3>
+      <ol>
+        <li>Transfer sesuai paket ke rekening <b>SeaBank</b> di samping.</li>
+        <li>Kirim <b>bukti transfer</b> dan <b>Gmail</b> yang dipakai untuk Google Drive lewat WhatsApp.</li>
+        <li>Kunci lisensi dikirim balik. Tempel di aplikasi, selesai.</li>
+      </ol>
+    </div>
+    <div class="rek">
+      <small>SeaBank</small>
+      <div class="no"><b id="norek">9015 3979 1010</b><button type="button" id="salin">Salin</button></div>
+      <div class="an">a.n. M. Isra Hasan</div>
+      <a class="btn" href="https://wa.me/6282357842732?text=Halo%2C%20saya%20mau%20berlangganan%20Snaptide.">WhatsApp 0823-5784-2732</a>
+    </div>
+  </div>
+</div></section>
+
+<section id="faq" style="padding-top:0"><div class="w faq">
+  <p class="kp">Tanya jawab</p>
+  <h2>Yang sering ditanyakan</h2>
+  <details><summary>HP apa yang bisa dipakai?</summary><p>HP Android 8 ke atas yang mendukung USB OTG (hampir semua HP Android sekarang). iPhone belum didukung.</p></details>
+  <details><summary>Kamera apa saja yang bisa?</summary><p>Sony, Canon, Nikon, dan Fujifilm yang bisa tersambung lewat USB. Untuk Sony, atur menu USB kamera ke "PC Remote" atau "MTP".</p></details>
+  <details><summary>Foto disimpan di mana?</summary><p>Di Google Drive akun Anda sendiri, di folder "Snaptide". Snaptide tidak menyimpan foto Anda di server lain.</p></details>
+  <details><summary>Tamu perlu install aplikasi?</summary><p>Tidak. Tamu cukup memindai QR code, galeri terbuka di browser HP mereka.</p></details>
+  <details><summary>Bagaimana kalau sinyal di lokasi jelek?</summary><p>Foto mengantre di HP dan terkirim otomatis saat sinyal kembali. Tidak ada foto yang hilang.</p></details>
+  <details><summary>Bagaimana cara memasang aplikasinya?</summary><p>Ketuk "Unduh aplikasi Android", buka file Snaptide.apk, lalu izinkan "Instal dari sumber ini" bila diminta.</p></details>
+</div></section>
+
+<section style="padding-top:0"><div class="w">
+  <div class="akhir">
+    <h2>Coba di acara berikutnya</h2>
+    <p>Gratis 7 hari. Tidak perlu kartu kredit.</p>
+    <a class="btn" href="Snaptide.apk" download>Unduh Snaptide</a>
   </div>
 </div></section>
 </main>
-<footer>Snaptide · Foto tetap milik Anda, tersimpan di Google Drive Anda sendiri. <a href="/privacy.html" style="color:#fff">Kebijakan Privasi</a></footer>
+<footer>© Snaptide · Foto tetap milik Anda, tersimpan di Google Drive Anda sendiri. · <a href="/privacy.html">Kebijakan Privasi</a></footer>
+
 <script>
 {
-  const w=['#cfe6e4','#9fc9c4','#e8d9c5','#b9d3d8','#d9c2b0','#a7c4b5','#e2e8e9','#c7b9a5','#8fb3b0'];
-  document.getElementById('ilus').innerHTML=w.map(c=>'<i style="background:'+c+'"></i>').join('');
+  const foto=[['#e9d3bd','#c79a7b'],['#cfe3e1','#8cb8b3'],['#efe4d6','#d2b89c'],['#bfd3d9','#7b9ea8'],['#e7cfc3','#b98c7a'],['#d6e0cf','#9bb08e'],['#f0e9e0','#cdbba7'],['#c9d6dc','#8aa1ab'],['#e4d8cc','#b8a08a'],['#d9e7e4','#9cc0b9']];
+  document.getElementById('ilus').innerHTML=foto.slice(0,9).map(c=>'<i style="background:linear-gradient(160deg,'+c[0]+','+c[1]+')"></i>').join('');
+  const wa=t=>'https://wa.me/6282357842732?text='+encodeURIComponent(t);
+  const P=[
+    {n:'Coba',rp:'Gratis',s:'',k:'7 hari, semua fitur',t:'Halo, saya mau coba Snaptide gratis 7 hari.',b:'Minta kunci gratis'},
+    {n:'1 bulan',rp:'Rp 300rb',s:'/bulan',k:'Bayar bulanan',t:'Halo, saya mau langganan Snaptide paket 1 bulan (Rp 300.000).',b:'Pilih 1 bulan'},
+    {n:'3 bulan',rp:'Rp 800rb',s:'',k:'<span class="hemat">Hemat Rp 100rb</span>',t:'Halo, saya mau langganan Snaptide paket 3 bulan (Rp 800.000).',b:'Pilih 3 bulan',top:'Paling laris'},
+    {n:'1 tahun',rp:'Rp 3jt',s:'',k:'<span class="hemat">Hemat Rp 600rb</span>',t:'Halo, saya mau langganan Snaptide paket 1 tahun (Rp 3.000.000).',b:'Pilih 1 tahun'}];
+  document.getElementById('paketList').innerHTML=P.map(p=>'<div class="pk'+(p.top?' top3':'')+'">'+(p.top?'<span class="tag">'+p.top+'</span>':'')+'<h3>'+p.n+'</h3><div class="rp">'+p.rp+(p.s?' <small>'+p.s+'</small>':'')+'</div><p class="ket">'+p.k+'</p><a class="btn" href="'+wa(p.t)+'">'+p.b+'</a></div>').join('');
+  const s=document.getElementById('salin');
+  s.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('901539791010');s.textContent='Tersalin ✓'}catch(e){s.textContent='901539791010'}setTimeout(()=>s.textContent='Salin',2500)});
 }
 </script>
 </body>
