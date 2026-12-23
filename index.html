@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0A2A30">
+<title>Snaptide · Foto live dari kamera ke HP tamu</title>
+<meta name="description" content="Snaptide: foto dari kamera langsung masuk ke Google Drive Anda dan tampil di HP tamu lewat QR code. Untuk fotografer wedding dan acara.">
+<style>
+:root{--laut:#0A2A30;--teal:#0E3B43;--buih:#BFE3E6;--aksen:#2BB3A3;--bg:#F3F6F6;--ink:#0D1F22;--mut:#4F6467;--card:#fff;--line:#D3E0E1}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.w{max-width:1040px;margin:0 auto;padding:0 18px}
+header{background:var(--laut);color:#fff;padding:22px 0 56px}
+nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:44px}
+.logo{font:700 22px Georgia,serif;letter-spacing:.01em}
+.hero{display:grid;gap:34px;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:center}
+@media(max-width:760px){.hero{grid-template-columns:1fr}}
+h1{font:600 clamp(34px,6vw,54px)/1.05 Georgia,serif;margin:0 0 16px}
+.lead{color:var(--buih);font-size:18px;max-width:52ch;margin:0 0 26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 22px;border-radius:14px;font-weight:700;text-decoration:none;background:var(--aksen);color:#04211f}
+.btn.ol{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.45);margin-left:8px}
+.kecil{font-size:13px;color:var(--buih);margin-top:12px}
+.hp{background:#06181b;border-radius:34px;padding:14px;max-width:300px;margin:0 auto;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.layar{background:#F3F6F6;border-radius:24px;overflow:hidden;color:var(--ink)}
+.layar .h{background:var(--teal);color:#fff;padding:14px}
+.layar .h b{font:600 20px Georgia,serif;display:block}
+.layar .h span{font-size:11px;color:var(--buih)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:6px}
+.grid i{aspect-ratio:1;border-radius:6px;display:block}
+section{padding:54px 0}
+h2{font:600 clamp(26px,4vw,36px)/1.15 Georgia,serif;margin:0 0 22px}
+.langkah{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.langkah div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.langkah b{display:block;font-size:17px;margin-bottom:4px}
+.langkah p{margin:0;color:var(--mut)}
+.paket{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.paket div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.paket .top{border:2px solid var(--aksen)}
+.paket h3{margin:0;font-size:16px;color:var(--mut);font-weight:600}
+.paket .rp{font:700 28px Georgia,serif;margin:6px 0 2px}
+.paket p{margin:0;color:var(--mut);font-size:14px}
+.bayar{background:var(--teal);color:#fff;border-radius:18px;padding:24px;margin-top:22px}
+.bayar p{margin:6px 0;color:var(--buih)}
+.bayar strong{color:#fff}
+footer{background:var(--laut);color:var(--buih);padding:26px 0;font-size:13px;text-align:center}
+a:focus-visible{outline:3px solid var(--aksen);outline-offset:3px}
+</style>
+</head>
+<body>
+<header><div class="w">
+  <nav><span class="logo">Snaptide</span></nav>
+  <div class="hero">
+    <div>
+      <h1>Jepret di kamera, langsung tampil di HP tamu.</h1>
+      <p class="lead">Colok kamera ke HP Android dengan satu kabel. Setiap foto masuk ke Google Drive Anda sendiri, dan tamu melihatnya lewat QR code tanpa install apa pun.</p>
+      <a class="btn" href="Snaptide.apk" download>Unduh aplikasi (Android)</a><a class="btn ol" href="#paket">Lihat paket</a>
+      <p class="kecil" id="ver">Versi 0.9.3 · Gratis 7 hari untuk dicoba.</p>
+    </div>
+    <div class="hp" aria-hidden="true"><div class="layar">
+      <div class="h"><span>FOTO LIVE</span><b>Resepsi Andi &amp; Nurul</b></div>
+      <div class="grid" id="ilus"></div>
+    </div></div>
+  </div>
+</div></header>
+<main>
+<section><div class="w">
+  <h2>Cara kerjanya</h2>
+  <div class="langkah">
+    <div><b>1 · Colok kamera</b><p>Sony, Canon, Nikon, Fujifilm lewat kabel USB ke HP Android.</p></div>
+    <div><b>2 · Mulai Live</b><p>Foto otomatis diperkecil dan dikirim ke folder acara di Google Drive Anda.</p></div>
+    <div><b>3 · Tamu pindai QR</b><p>Galeri terbuka di HP tamu, bisa simpan foto, dan bisa tampil di TV atau tablet.</p></div>
+    <div><b>4 · Seleksi</b><p>Foto gelap atau salah bisa dihapus dari HP sebelum dilihat tamu.</p></div>
+  </div>
+</div></section>
+<section id="paket" style="padding-top:0"><div class="w">
+  <h2>Paket</h2>
+  <div class="paket">
+    <div><h3>Coba</h3><div class="rp">Gratis</div><p>7 hari</p></div>
+    <div><h3>1 bulan</h3><div class="rp">Rp 300rb</div><p>per bulan</p></div>
+    <div class="top"><h3>3 bulan</h3><div class="rp">Rp 800rb</div><p>hemat Rp 100rb</p></div>
+    <div><h3>1 tahun</h3><div class="rp">Rp 3jt</div><p>hemat Rp 600rb</p></div>
+  </div>
+  <div class="bayar">
+    <p><strong>Cara berlangganan</strong></p>
+    <p>Transfer ke <strong>SeaBank 901539791010</strong> a.n. <strong>M. Isra Hasan</strong>.</p>
+    <p>Kirim bukti transfer dan Gmail yang dipakai untuk Google Drive ke WhatsApp <strong>0823-5784-2732</strong>. Kunci lisensi dikirim balik lewat WhatsApp.</p>
+    <p><a class="btn" style="margin-top:10px" href="https://wa.me/6282357842732?text=Halo%2C%20saya%20mau%20coba%20Snaptide.">Chat WhatsApp</a></p>
+  </div>
+</div></section>
+</main>
+<footer>Snaptide · Foto tetap milik Anda, tersimpan di Google Drive Anda sendiri.</footer>
+<script>
+{
+  const w=['#cfe6e4','#9fc9c4','#e8d9c5','#b9d3d8','#d9c2b0','#a7c4b5','#e2e8e9','#c7b9a5','#8fb3b0'];
+  document.getElementById('ilus').innerHTML=w.map(c=>'<i style="background:'+c+'"></i>').join('');
+}
+</script>
+</body>
+</html>
