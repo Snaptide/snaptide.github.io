@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Snaptide" />
+  <meta name="theme-color" content="#F1F5EE" />
+  <title>Snaptide iPhone</title>
+  <style>
+    :root {
+      --bg: #F1F5EE;
+      --card: #FFFFFF;
+      --ink: #1F2A1F;
+      --muted: #6C786B;
+      --line: #E0E7DC;
+      --accent: #88B45E;
+      --accent-dark: #6D9746;
+      --accent-soft: #EBF3E2;
+      --wave: #CDE0B5;
+      --ok-bg: #E7F4E4;
+      --ok-fg: #2D6A2E;
+      --err-bg: #FCEAEA;
+      --err-fg: #B42318;
+      --wait-bg: #FFF6E0;
+      --wait-fg: #9A6700;
+      --info-bg: #EAF2FC;
+      --info-fg: #1F5CA8;
+      --shadow: 0 12px 32px rgba(31, 42, 31, 0.08);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      min-height: 100dvh;
+    }
+
+    .app {
+      max-width: 440px;
+      margin: 0 auto;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      padding: max(18px, env(safe-area-inset-top)) 18px max(22px, env(safe-area-inset-bottom));
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    .brand {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+
+    .sub-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 14px;
+      margin-bottom: 12px;
+      color: var(--muted);
+    }
+
+    .sub-row strong { color: var(--ink); font-weight: 600; }
+
+    .link-btn {
+      background: none;
+      border: none;
+      color: var(--accent-dark);
+      font-weight: 600;
+      font-size: 14px;
+      padding: 4px 0;
+      cursor: pointer;
+    }
+
+    .pipeline-card {
+      background: var(--card);
+      border-radius: 22px;
+      padding: 18px 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .step {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .step-ico {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: #F4F6F3;
+      color: var(--muted);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .step-ico.active { background: var(--accent-soft); color: var(--accent-dark); }
+    .step-ico.warm { background: #FDF3DF; color: #B47A16; }
+    .step-ico.blue { background: var(--info-bg); color: var(--info-fg); }
+
+    .step-title { font-weight: 600; font-size: 15px; }
+    .step-sub { font-size: 13px; color: var(--muted); margin-top: 2px; line-height: 1.35; word-break: break-word; }
+
+    .connector {
+      width: 2px;
+      height: 18px;
+      background: var(--line);
+      margin: 4px 0 4px 21px;
+      border-radius: 2px;
+    }
+    .connector.active { background: var(--accent); }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .stat-card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 12px 10px;
+      text-align: center;
+      box-shadow: 0 4px 14px rgba(31, 42, 31, 0.05);
+    }
+
+    .stat-val { font-size: 17px; font-weight: 700; }
+    .stat-lbl { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+
+    .wave-wrap {
+      margin: auto -18px 14px;
+      pointer-events: none;
+    }
+    .wave-wrap svg { display: block; width: 100%; height: 34px; }
+
+    .cta-btn {
+      width: 100%;
+      border: none;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 17px;
+      font-weight: 700;
+      padding: 17px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 10px 22px rgba(136, 180, 94, 0.38);
+      cursor: pointer;
+    }
+    .cta-btn:active { transform: scale(0.985); }
+    .cta-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #fff;
+      display: inline-block;
+    }
+
+    .secondary-link {
+      display: block;
+      width: 100%;
+      text-align: center;
+      margin-top: 14px;
+      background: none;
+      border: none;
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 600;
+      padding: 6px;
+      cursor: pointer;
+    }
+
+    .notice {
+      background: var(--wait-bg);
+      color: var(--wait-fg);
+      border-radius: 14px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      line-height: 1.4;
+      margin-bottom: 12px;
+      display: none;
+    }
+    .notice.show { display: block; }
+
+    /* Bottom sheet */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 28, 20, 0.35);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 20;
+    }
+    .backdrop.open { opacity: 1; pointer-events: auto; }
+
+    .sheet {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      max-width: 460px;
+      margin: 0 auto;
+      max-height: 86dvh;
+      background: #fff;
+      border-radius: 24px 24px 0 0;
+      transform: translateY(105%);
+      transition: transform 0.24s ease;
+      z-index: 30;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.14);
+    }
+    .sheet.open { transform: translateY(0); }
+
+    .sheet-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 18px 12px;
+      border-bottom: 1px solid #EEF2EC;
+    }
+    .sheet-head h2 { margin: 0; font-size: 17px; }
+    .btn-sm {
+      border: 1px solid var(--line);
+      background: #F7F9F5;
+      color: var(--ink);
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-sm.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .sheet-body {
+      padding: 14px 18px max(22px, env(safe-area-inset-bottom));
+      overflow-y: auto;
+    }
+
+    .field { margin-bottom: 12px; }
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+    .field input, .field select {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-size: 14px;
+      background: #FAFBF9;
+      color: var(--ink);
+    }
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      padding: 20px 8px;
+    }
+    .pcard {
+      border: 1px solid #EAEFE7;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #FAFBF9;
+    }
+    .pcard img {
+      width: 100%;
+      height: 110px;
+      object-fit: cover;
+      display: block;
+      background: #E9EFE5;
+    }
+    .pcard-meta { padding: 8px; }
+    .pcard-name {
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .pcard-size { font-size: 11px; color: var(--muted); margin: 2px 0 6px; }
+    .badge {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .badge.ok { background: var(--ok-bg); color: var(--ok-fg); }
+    .badge.err { background: var(--err-bg); color: var(--err-fg); }
+    .badge.wait { background: var(--wait-bg); color: var(--wait-fg); }
+
+    .log-box {
+      background: #F4F6F3;
+      border-radius: 12px;
+      padding: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      color: #414E40;
+      max-height: 150px;
+      overflow-y: auto;
+      line-height: 1.45;
+    }
+    .log-box div { margin-bottom: 4px; word-break: break-word; }
+
+    input[type="file"] { display: none; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="brand">Snaptide</div>
+      <button id="btnSettings" class="icon-btn" aria-label="Pengaturan">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09A1.65 1.65 0 0 0 9 3.09V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.09a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+      </button>
+    </header>
+
+    <div class="sub-row">
+      <span>Mode <strong>iPhone Upload</strong></span>
+      <button id="btnCameraQuick" class="link-btn">Ambil foto</button>
+    </div>
+
+    <div id="tokenNotice" class="notice">
+      Token belum diisi. Ketuk ikon <strong>gerigi</strong> di kanan atas lalu tempel <strong>UPLOAD_TOKEN</strong> sekali saja.
+    </div>
+
+    <div class="pipeline-card">
+      <div class="step">
+        <div id="icoCam" class="step-ico active">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+            <circle cx="12" cy="13" r="4"></circle>
+          </svg>
+        </div>
+        <div>
+          <div id="camTitle" class="step-title">Siap pilih foto iPhone</div>
+          <div id="camSub" class="step-sub">Pilih 1 atau banyak foto dari Galeri / File</div>
+        </div>
+      </div>
+
+      <div id="conn1" class="connector active"></div>
+
+      <div class="step">
+        <div class="step-ico warm">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="6" y="2" width="12" height="20" rx="2"></rect>
+            <line x1="12" y1="18" x2="12.01" y2="18"></line>
+          </svg>
+        </div>
+        <div>
+          <div class="step-title">iPhone ini</div>
+          <div id="devSub" class="step-sub">Otomatis ubah ke JPEG • 800–1000 KB</div>
+        </div>
+      </div>
+
+      <div id="conn2" class="connector"></div>
+
+      <div class="step">
+        <div id="icoDrv" class="step-ico blue">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"></path>
+          </svg>
+        </div>
+        <div>
+          <div class="step-title">Google Drive</div>
+          <div id="drvSub" class="step-sub">Menunggu UPLOAD_TOKEN di Pengaturan</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat-card">
+        <div id="statDone" class="stat-val">0</div>
+        <div class="stat-lbl">Terkirim</div>
+      </div>
+      <div class="stat-card">
+        <div id="statQueue" class="stat-val">0</div>
+        <div class="stat-lbl">Menunggu</div>
+      </div>
+      <div class="stat-card">
+        <div id="statTarget" class="stat-val">800–1000</div>
+        <div class="stat-lbl">KB Target</div>
+      </div>
+    </div>
+
+    <div class="wave-wrap">
+      <svg viewBox="0 0 400 34" preserveAspectRatio="none">
+        <path d="M0,18 C90,0 160,36 260,16 C330,2 370,12 400,18 L400,34 L0,34 Z" fill="#CDE0B5" opacity="0.65"></path>
+      </svg>
+    </div>
+
+    <button id="btnPick" class="cta-btn">
+      <span class="dot"></span>
+      <span id="btnPickText">Pilih Foto &amp; Upload</span>
+    </button>
+
+    <button id="btnGallery" class="secondary-link">Lihat foto acara ini</button>
+
+    <input id="fileInput" type="file" accept="image/*" multiple />
+    <input id="camInput" type="file" accept="image/*" capture="environment" />
+  </div>
+
+  <div id="backdrop" class="backdrop"></div>
+
+  <!-- Sheet: Galeri & Log -->
+  <div id="sheetGallery" class="sheet" role="dialog" aria-label="Foto acara ini">
+    <div class="sheet-head">
+      <h2>Foto acara ini</h2>
+      <button class="btn-sm" data-close>Tutup</button>
+    </div>
+    <div class="sheet-body">
+      <div id="gallery" class="gallery">
+        <div class="empty">Belum ada foto yang diupload. Ketuk <strong>Pilih Foto &amp; Upload</strong>.</div>
+      </div>
+      <div id="logBox" class="log-box"><div>[siap] Menunggu foto dari iPhone...</div></div>
+    </div>
+  </div>
+
+  <!-- Sheet: Pengaturan -->
+  <div id="sheetSettings" class="sheet" role="dialog" aria-label="Pengaturan Snaptide">
+    <div class="sheet-head">
+      <h2>Pengaturan</h2>
+      <button id="btnSaveClose" class="btn-sm primary">Simpan</button>
+    </div>
+    <div class="sheet-body">
+      <div class="field">
+        <label for="uploadToken">UPLOAD_TOKEN</label>
+        <input id="uploadToken" type="password" placeholder="Tempel token dari Properti Skrip" />
+      </div>
+      <div class="field">
+        <label for="scriptUrl">Web App URL Apps Script (/exec)</label>
+        <input id="scriptUrl" type="url" />
+      </div>
+      <div class="field">
+        <label for="folderId">ID Folder Google Drive</label>
+        <input id="folderId" type="text" />
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="targetMaxKB">Batas Maks (KB)</label>
+          <input id="targetMaxKB" type="number" min="200" max="3000" step="50" />
+        </div>
+        <div class="field">
+          <label for="maxWidth">Lebar Maks (px)</label>
+          <input id="maxWidth" type="number" min="800" max="4000" step="100" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const CFG_KEY = 'snaptide_iphone_cfg_v1';
+    const DEFAULT_URL = 'https://script.google.com/macros/s/AKfycbwmZ-fvYgmoacN8Ng4lJ6dNhusVjgGnsiyhlZauuaxkwllp1nhUDkU3C9eQJlvLp7dB/exec';
+    const DEFAULT_FOLDER = '1mx5YZTdN3OzUp7uTs3uw_nFhBwcRn89N';
+
+    const el = (id) => document.getElementById(id);
+    const ui = {
+      btnPick: el('btnPick'),
+      btnPickText: el('btnPickText'),
+      btnCameraQuick: el('btnCameraQuick'),
+      btnGallery: el('btnGallery'),
+      btnSettings: el('btnSettings'),
+      btnSaveClose: el('btnSaveClose'),
+      fileInput: el('fileInput'),
+      camInput: el('camInput'),
+      backdrop: el('backdrop'),
+      sheetGallery: el('sheetGallery'),
+      sheetSettings: el('sheetSettings'),
+      gallery: el('gallery'),
+      logBox: el('logBox'),
+      tokenNotice: el('tokenNotice'),
+      conn2: el('conn2'),
+      drvSub: el('drvSub'),
+      devSub: el('devSub'),
+      camTitle: el('camTitle'),
+      camSub: el('camSub'),
+      statDone: el('statDone'),
+      statQueue: el('statQueue'),
+      statTarget: el('statTarget'),
+      uploadToken: el('uploadToken'),
+      scriptUrl: el('scriptUrl'),
+      folderId: el('folderId'),
+      targetMaxKB: el('targetMaxKB'),
+      maxWidth: el('maxWidth'),
+    };
+
+    let doneCount = 0;
+    let busy = false;
+
+    function loadCfg() {
+      try {
+        const c = JSON.parse(localStorage.getItem(CFG_KEY) || '{}');
+        ui.uploadToken.value = c.token || '';
+        ui.scriptUrl.value = c.scriptUrl || DEFAULT_URL;
+        ui.folderId.value = c.folderId || DEFAULT_FOLDER;
+        ui.targetMaxKB.value = c.targetMaxKB || 1000;
+        ui.maxWidth.value = c.maxWidth || 2560;
+      } catch {
+        ui.scriptUrl.value = DEFAULT_URL;
+        ui.folderId.value = DEFAULT_FOLDER;
+        ui.targetMaxKB.value = 1000;
+        ui.maxWidth.value = 2560;
+      }
+      refreshStatus();
+    }
+
+    function saveCfg() {
+      const c = {
+        token: ui.uploadToken.value.trim(),
+        scriptUrl: ui.scriptUrl.value.trim() || DEFAULT_URL,
+        folderId: ui.folderId.value.trim() || DEFAULT_FOLDER,
+        targetMaxKB: Number(ui.targetMaxKB.value) || 1000,
+        maxWidth: Number(ui.maxWidth.value) || 2560,
+      };
+      try { localStorage.setItem(CFG_KEY, JSON.stringify(c)); } catch {}
+      refreshStatus();
+    }
+
+    function refreshStatus() {
+      const hasToken = Boolean(ui.uploadToken.value.trim());
+      const hi = Number(ui.targetMaxKB.value) || 1000;
+      const lo = Math.max(100, hi - 200);
+      ui.statTarget.textContent = `${lo}–${hi}`;
+      ui.tokenNotice.classList.toggle('show', !hasToken);
+      ui.conn2.classList.toggle('active', hasToken);
+      ui.drvSub.textContent = hasToken
+        ? `Siap upload • Folder ${ui.folderId.value.trim().slice(0, 10)}…`
+        : 'Tempel UPLOAD_TOKEN di ikon gerigi';
+      ui.devSub.textContent = `Otomatis ubah ke JPEG • ${lo}–${hi} KB`;
+    }
+
+    function openSheet(s) {
+      ui.backdrop.classList.add('open');
+      s.classList.add('open');
+    }
+    function closeSheets() {
+      ui.backdrop.classList.remove('open');
+      ui.sheetGallery.classList.remove('open');
+      ui.sheetSettings.classList.remove('open');
+    }
+
+    ui.btnGallery.addEventListener('click', () => openSheet(ui.sheetGallery));
+    ui.btnSettings.addEventListener('click', () => openSheet(ui.sheetSettings));
+    ui.backdrop.addEventListener('click', closeSheets);
+    document.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', closeSheets));
+    ui.btnSaveClose.addEventListener('click', () => { saveCfg(); closeSheets(); });
+
+    function log(msg) {
+      const t = new Date().toLocaleTimeString('id-ID', { hour12: false });
+      const d = document.createElement('div');
+      d.textContent = `[${t}] ${msg}`;
+      ui.logBox.prepend(d);
+    }
+
+    function fmtSize(b) {
+      return b >= 1048576 ? (b / 1048576).toFixed(2) + ' MB' : Math.round(b / 1024) + ' KB';
+    }
+
+    function clearEmpty() {
+      const empty = ui.gallery.querySelector('.empty');
+      if (empty) empty.remove();
+    }
+
+    function addCard(file) {
+      clearEmpty();
+      const card = document.createElement('div');
+      card.className = 'pcard';
+      const url = URL.createObjectURL(file);
+      card.innerHTML = `
+        <img src="${url}" alt="" />
+        <div class="pcard-meta">
+          <div class="pcard-name"></div>
+          <div class="pcard-size">${fmtSize(file.size)}</div>
+          <span class="badge wait">Mengolah...</span>
+        </div>
+      `;
+      card.querySelector('.pcard-name').textContent = file.name;
+      ui.gallery.prepend(card);
+      return card;
+    }
+
+    function updateCard(card, sizeText, cls, label) {
+      card.querySelector('.pcard-size').textContent = sizeText;
+      const b = card.querySelector('.badge');
+      b.className = 'badge ' + cls;
+      b.textContent = label;
+    }
+
+    function loadImage(file) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        const url = URL.createObjectURL(file);
+        img.onload = () => { URL.revokeObjectURL(url); resolve(img); };
+        img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('Format foto tidak didukung browser')); };
+        img.src = url;
+      });
+    }
+
+    function canvasToBlob(canvas, quality) {
+      return new Promise((resolve) => canvas.toBlob(resolve, 'image/jpeg', quality));
+    }
+
+    async function compressImage(file) {
+      const img = await loadImage(file);
+      const maxW = Number(ui.maxWidth.value) || 2560;
+      const maxKB = Number(ui.targetMaxKB.value) || 1000;
+      const minKB = Math.max(100, maxKB - 200);
+      let w = img.naturalWidth || img.width;
+      let h = img.naturalHeight || img.height;
+
+      if (w > maxW) {
+        h = Math.round((h * maxW) / w);
+        w = maxW;
+      }
+
+      const canvas = document.createElement('canvas');
+      const ctx = canvas.getContext('2d');
+
+      let bestBlob = null;
+      let bestQ = 0.9;
+
+      for (let round = 0; round < 4; round++) {
+        canvas.width = w;
+        canvas.height = h;
+        ctx.drawImage(img, 0, 0, w, h);
+
+        let lo = 0.55;
+        let hi = 0.95;
+        bestBlob = await canvasToBlob(canvas, 0.90);
+        bestQ = 0.90;
+
+        if (bestBlob && bestBlob.size / 1024 <= maxKB && bestBlob.size / 1024 >= minKB) {
+          return { blob: bestBlob, q: bestQ };
+        }
+
+        if (bestBlob && bestBlob.size / 1024 < minKB) {
+          bestBlob = await canvasToBlob(canvas, 0.95);
+          return { blob: bestBlob, q: 0.95 };
+        }
+
+        for (let i = 0; i < 6; i++) {
+          const mid = (lo + hi) / 2;
+          const b = await canvasToBlob(canvas, mid);
+          if (!b) continue;
+          const kb = b.size / 1024;
+          bestBlob = b;
+          bestQ = mid;
+          if (kb > maxKB) {
+            hi = mid;
+          } else if (kb < minKB) {
+            lo = mid;
+          } else {
+            return { blob: b, q: mid };
+          }
+        }
+
+        if (bestBlob && bestBlob.size / 1024 <= maxKB) {
+          return { blob: bestBlob, q: bestQ };
+        }
+
+        w = Math.round(w * 0.85);
+        h = Math.round(h * 0.85);
+      }
+
+      return { blob: bestBlob, q: bestQ };
+    }
+
+    function blobToBase64(blob) {
+      return new Promise((resolve, reject) => {
+        const r = new FileReader();
+        r.onload = () => resolve(String(r.result).split(',')[1]);
+        r.onerror = () => reject(new Error('Gagal membaca data gambar'));
+        r.readAsDataURL(blob);
+      });
+    }
+
+    async function handleFiles(fileList) {
+      if (busy || !fileList || !fileList.length) return;
+      const token = ui.uploadToken.value.trim();
+      const url = ui.scriptUrl.value.trim() || DEFAULT_URL;
+      const folderId = ui.folderId.value.trim() || DEFAULT_FOLDER;
+
+      if (!token) {
+        openSheet(ui.sheetSettings);
+        log('Tempel UPLOAD_TOKEN dulu di Pengaturan.');
+        return;
+      }
+
+      const files = Array.from(fileList);
+      busy = true;
+      ui.btnPick.disabled = true;
+      ui.btnPickText.textContent = 'Mengupload...';
+      ui.camTitle.textContent = `Mengirim ${files.length} foto`;
+
+      for (let i = 0; i < files.length; i++) {
+        const file = files[i];
+        ui.statQueue.textContent = String(files.length - i);
+        ui.camSub.textContent = file.name;
+        const card = addCard(file);
+
+        try {
+          const { blob, q } = await compressImage(file);
+          if (!blob) throw new Error('Gagal mengompres gambar');
+          const sizeText = `${fmtSize(file.size)} → ${fmtSize(blob.size)} • Q${q.toFixed(2)}`;
+          updateCard(card, sizeText, 'wait', 'Mengirim...');
+
+          const b64 = await blobToBase64(blob);
+          const resp = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              token,
+              folder_id: folderId,
+              nama_file: (file.name || `iphone-${Date.now()}`).replace(/\.[^.]+$/, ''),
+              mime: 'image/jpeg',
+              gambar_base64: b64,
+            }),
+          });
+          const json = await resp.json();
+          if (!json.ok) throw new Error(json.error || 'Gagal upload');
+
+          doneCount += 1;
+          ui.statDone.textContent = String(doneCount);
+          updateCard(card, sizeText, 'ok', 'Terkirim');
+          log(`Terkirim: ${file.name} (${sizeText})`);
+        } catch (err) {
+          updateCard(card, fmtSize(file.size), 'err', 'Gagal');
+          log(`Gagal ${file.name}: ${err.message}`);
+        }
+      }
+
+      ui.statQueue.textContent = '0';
+      ui.camTitle.textContent = 'Selesai';
+      ui.camSub.textContent = 'Ketuk tombol di bawah untuk kirim lagi';
+      ui.btnPickText.textContent = 'Pilih Foto & Upload';
+      ui.btnPick.disabled = false;
+      busy = false;
+      ui.fileInput.value = '';
+      ui.camInput.value = '';
+    }
+
+    ui.btnPick.addEventListener('click', () => {
+      if (!ui.uploadToken.value.trim()) {
+        openSheet(ui.sheetSettings);
+        return;
+      }
+      ui.fileInput.click();
+    });
+    ui.btnCameraQuick.addEventListener('click', () => {
+      if (!ui.uploadToken.value.trim()) {
+        openSheet(ui.sheetSettings);
+        return;
+      }
+      ui.camInput.click();
+    });
+    ui.fileInput.addEventListener('change', (e) => handleFiles(e.target.files));
+    ui.camInput.addEventListener('change', (e) => handleFiles(e.target.files));
+
+    loadCfg();
+  </script>
+</body>
+</html>
