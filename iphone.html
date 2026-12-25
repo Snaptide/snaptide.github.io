@@ -440,6 +440,7 @@
       font-weight: 700;
       cursor: pointer;
     }
+    .qr-btn:disabled { opacity: 0.5; cursor: not-allowed; }
     .qr-btn.primary {
       width: 100%;
       background: var(--accent);
@@ -594,7 +595,7 @@
       </div>
       <div class="field">
         <label for="galleryUrl">Link Galeri Tamu (opsional, untuk QR)</label>
-        <input id="galleryUrl" type="url" placeholder="Kosongkan untuk pakai link folder Drive otomatis" />
+        <input id="galleryUrl" type="url" placeholder="Kosongkan: QR membuka folder klien ini saja" />
       </div>
       <div class="field">
         <label for="uploadToken">UPLOAD_TOKEN</label>
@@ -605,7 +606,7 @@
         <input id="scriptUrl" type="url" />
       </div>
       <div class="field">
-        <label for="folderId">ID Folder Google Drive</label>
+        <label for="folderId">ID Folder Induk Google Drive (tiap klien dapat subfolder)</label>
         <input id="folderId" type="text" />
       </div>
       <div class="field-row">
@@ -900,6 +901,7 @@
       const token = ui.uploadToken.value.trim();
       const url = ui.scriptUrl.value.trim() || DEFAULT_URL;
       const folderId = ui.folderId.value.trim() || DEFAULT_FOLDER;
+      const klien = namaKlien();
 
       if (!token) {
         openSheet(ui.sheetSettings);
@@ -932,6 +934,7 @@
             body: JSON.stringify({
               token,
               folder_id: folderId,
+              nama_klien: klien,
               nama_file: (file.name || `iphone-${Date.now()}`).replace(/\.[^.]+$/, ''),
               mime: 'image/jpeg',
               gambar_base64: b64,
@@ -978,20 +981,63 @@
     ui.camInput.addEventListener('change', (e) => handleFiles(e.target.files));
 
 
-    function getGalleryUrl() {
-      const custom = ui.galleryUrl.value.trim();
-      if (custom) return custom;
-      const fid = ui.folderId.value.trim() || DEFAULT_FOLDER;
-      return `https://drive.google.com/drive/folders/${fid}`;
+    function namaKlien() {
+      return ui.clientName.value.trim() || 'Snaptide iOS Tes';
     }
 
-    function openQrSheet() {
-      const url = getGalleryUrl();
-      const cname = ui.clientName.value.trim() || 'Snaptide iOS Tes';
-      ui.qrClientTitle.textContent = cname;
-      ui.qrUrlText.textContent = url;
-      ui.qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=420x420&margin=12&data=${encodeURIComponent(url)}`;
+    // Folder klien diminta ke server supaya QR tidak pernah membuka folder induk.
+    async function ambilGalleryUrl() {
+      const custom = ui.galleryUrl.value.trim();
+      if (custom) return custom;
+      const token = ui.uploadToken.value.trim();
+      if (!token) throw new Error('Isi UPLOAD_TOKEN dulu di Pengaturan.');
+      const resp = await fetch(ui.scriptUrl.value.trim() || DEFAULT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          action: 'folder_klien',
+          token,
+          folder_id: ui.folderId.value.trim() || DEFAULT_FOLDER,
+          nama_klien: namaKlien(),
+        }),
+      });
+      const json = await resp.json();
+      if (!json.ok || !json.folder_id) throw new Error(json.error || 'Folder klien belum siap');
+      return `https://drive.google.com/drive/folders/${json.folder_id}`;
+    }
+
+    let qrUrl = '';
+    let qrKlien = '';
+    let qrPermintaan = 0;
+
+    function getGalleryUrl() {
+      return qrUrl;
+    }
+
+    function aturTombolQr(siap) {
+      [ui.btnSaveQrCard, ui.btnCopyQrLink, ui.btnOpenGallery].forEach((b) => { b.disabled = !siap; });
+    }
+
+    async function openQrSheet() {
+      const nomor = ++qrPermintaan;
+      qrUrl = '';
+      qrKlien = namaKlien();
+      aturTombolQr(false);
+      ui.qrClientTitle.textContent = qrKlien;
+      ui.qrImg.removeAttribute('src');
+      ui.qrUrlText.textContent = 'Menyiapkan folder klien...';
       openSheet(ui.sheetQr);
+      try {
+        const url = await ambilGalleryUrl();
+        if (nomor !== qrPermintaan) return;
+        qrUrl = url;
+        ui.qrUrlText.textContent = url;
+        ui.qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=420x420&margin=12&data=${encodeURIComponent(url)}`;
+        aturTombolQr(true);
+      } catch (err) {
+        if (nomor !== qrPermintaan) return;
+        ui.qrUrlText.textContent = `QR belum bisa dibuat: ${err.message}`;
+      }
     }
 
     ui.btnQr.addEventListener('click', openQrSheet);
@@ -1017,7 +1063,7 @@
 
     ui.btnSaveQrCard.addEventListener('click', async () => {
       const url = getGalleryUrl();
-      const cname = ui.clientName.value.trim() || 'Snaptide iOS Tes';
+      const cname = qrKlien;
       const origText = ui.btnSaveQrCard.textContent;
       ui.btnSaveQrCard.textContent = 'Membuat kartu...';
       try {
