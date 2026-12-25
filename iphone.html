@@ -359,6 +359,101 @@
     }
     .log-box div { margin-bottom: 4px; word-break: break-word; }
 
+
+    .client-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 3px 10px rgba(31, 42, 31, 0.04);
+      cursor: pointer;
+    }
+    .client-bar-label { font-size: 11px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+    .client-bar-name { font-size: 15px; font-weight: 700; color: var(--ink); margin-top: 1px; }
+    .client-bar-edit { font-size: 12px; font-weight: 600; color: var(--accent-dark); white-space: nowrap; }
+
+    .secondary-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .secondary-pill {
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 11px 12px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      box-shadow: 0 3px 10px rgba(31, 42, 31, 0.04);
+    }
+
+    .qr-card {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 20px 16px;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+    .qr-brand { font-size: 12px; font-weight: 700; color: var(--accent-dark); letter-spacing: 0.08em; text-transform: uppercase; }
+    .qr-client { font-size: 20px; font-weight: 800; color: var(--ink); margin: 4px 0 14px; letter-spacing: -0.02em; }
+    .qr-frame {
+      display: inline-block;
+      background: #fff;
+      padding: 12px;
+      border-radius: 18px;
+      box-shadow: 0 6px 18px rgba(31, 42, 31, 0.08);
+    }
+    .qr-frame img { display: block; width: 210px; height: 210px; }
+    .qr-caption { font-size: 13px; color: var(--muted); margin-top: 12px; }
+    .qr-url {
+      font-size: 11.5px;
+      color: var(--muted);
+      background: #F4F6F3;
+      border-radius: 10px;
+      padding: 8px 10px;
+      word-break: break-all;
+      margin-bottom: 12px;
+    }
+    .qr-btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .qr-btn {
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      border-radius: 12px;
+      padding: 11px 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .qr-btn.primary {
+      width: 100%;
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      margin-bottom: 10px;
+    }
+    .qr-note {
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.4;
+      text-align: center;
+    }
+
     input[type="file"] { display: none; }
   </style>
 </head>
@@ -377,6 +472,14 @@
     <div class="sub-row">
       <span>Mode <strong>iPhone Upload</strong></span>
       <button id="btnCameraQuick" class="link-btn">Ambil foto</button>
+    </div>
+
+    <div id="clientBar" class="client-bar" role="button" tabindex="0" aria-label="Ubah nama klien">
+      <div>
+        <div class="client-bar-label">Acara / Klien</div>
+        <div id="clientNameDisplay" class="client-bar-name">Snaptide iOS Tes</div>
+      </div>
+      <div class="client-bar-edit">Ubah</div>
     </div>
 
     <div id="tokenNotice" class="notice">
@@ -453,7 +556,10 @@
       <span id="btnPickText">Pilih Foto &amp; Upload</span>
     </button>
 
-    <button id="btnGallery" class="secondary-link">Lihat foto acara ini</button>
+    <div class="secondary-actions">
+      <button id="btnQr" class="secondary-pill">QR Galeri</button>
+      <button id="btnGallery" class="secondary-pill">Foto acara</button>
+    </div>
 
     <input id="fileInput" type="file" accept="image/*" multiple />
     <input id="camInput" type="file" accept="image/*" capture="environment" />
@@ -483,6 +589,14 @@
     </div>
     <div class="sheet-body">
       <div class="field">
+        <label for="clientName">Nama Klien / Acara</label>
+        <input id="clientName" type="text" placeholder="Contoh: Akad Budi & Ani" />
+      </div>
+      <div class="field">
+        <label for="galleryUrl">Link Galeri Tamu (opsional, untuk QR)</label>
+        <input id="galleryUrl" type="url" placeholder="Kosongkan untuk pakai link folder Drive otomatis" />
+      </div>
+      <div class="field">
         <label for="uploadToken">UPLOAD_TOKEN</label>
         <input id="uploadToken" type="password" placeholder="Tempel token dari Properti Skrip" />
       </div>
@@ -507,6 +621,32 @@
     </div>
   </div>
 
+
+  <!-- Sheet: QR Galeri Tamu -->
+  <div id="sheetQr" class="sheet" role="dialog" aria-label="QR Galeri Tamu">
+    <div class="sheet-head">
+      <h2>QR Galeri Tamu</h2>
+      <button class="btn-sm" data-close>Tutup</button>
+    </div>
+    <div class="sheet-body">
+      <div class="qr-card">
+        <div class="qr-brand">Snaptide</div>
+        <div id="qrClientTitle" class="qr-client">Snaptide iOS Tes</div>
+        <div class="qr-frame">
+          <img id="qrImg" alt="QR Code Galeri Tamu" />
+        </div>
+        <div class="qr-caption">Scan untuk lihat &amp; unduh foto acara</div>
+      </div>
+      <div id="qrUrlText" class="qr-url"></div>
+      <button id="btnSaveQrCard" class="qr-btn primary">Simpan Kartu QR (PNG)</button>
+      <div class="qr-btns">
+        <button id="btnCopyQrLink" class="qr-btn">Salin Link</button>
+        <button id="btnOpenGallery" class="qr-btn">Buka Galeri</button>
+      </div>
+      <div class="qr-note">Pastikan izin folder Google Drive diset ke <strong>Siapa saja yang memiliki link (Viewer)</strong> agar tamu bisa membuka tanpa login.</div>
+    </div>
+  </div>
+
   <script>
     const CFG_KEY = 'snaptide_iphone_cfg_v1';
     const DEFAULT_URL = 'https://script.google.com/macros/s/AKfycbwmZ-fvYgmoacN8Ng4lJ6dNhusVjgGnsiyhlZauuaxkwlIp1nhUDkU3C9eQJlvLp7dB/exec';
@@ -518,6 +658,9 @@
       btnPickText: el('btnPickText'),
       btnCameraQuick: el('btnCameraQuick'),
       btnGallery: el('btnGallery'),
+      btnQr: el('btnQr'),
+      clientBar: el('clientBar'),
+      clientNameDisplay: el('clientNameDisplay'),
       btnSettings: el('btnSettings'),
       btnSaveClose: el('btnSaveClose'),
       fileInput: el('fileInput'),
@@ -525,6 +668,13 @@
       backdrop: el('backdrop'),
       sheetGallery: el('sheetGallery'),
       sheetSettings: el('sheetSettings'),
+      sheetQr: el('sheetQr'),
+      qrClientTitle: el('qrClientTitle'),
+      qrImg: el('qrImg'),
+      qrUrlText: el('qrUrlText'),
+      btnSaveQrCard: el('btnSaveQrCard'),
+      btnCopyQrLink: el('btnCopyQrLink'),
+      btnOpenGallery: el('btnOpenGallery'),
       gallery: el('gallery'),
       logBox: el('logBox'),
       tokenNotice: el('tokenNotice'),
@@ -539,6 +689,8 @@
       uploadToken: el('uploadToken'),
       scriptUrl: el('scriptUrl'),
       folderId: el('folderId'),
+      clientName: el('clientName'),
+      galleryUrl: el('galleryUrl'),
       targetMaxKB: el('targetMaxKB'),
       maxWidth: el('maxWidth'),
     };
@@ -552,11 +704,15 @@
         ui.uploadToken.value = c.token || '';
         ui.scriptUrl.value = c.scriptUrl || DEFAULT_URL;
         ui.folderId.value = c.folderId || DEFAULT_FOLDER;
+        ui.clientName.value = c.clientName || 'Snaptide iOS Tes';
+        ui.galleryUrl.value = c.galleryUrl || '';
         ui.targetMaxKB.value = c.targetMaxKB || 1000;
         ui.maxWidth.value = c.maxWidth || 2560;
       } catch {
         ui.scriptUrl.value = DEFAULT_URL;
         ui.folderId.value = DEFAULT_FOLDER;
+        ui.clientName.value = 'Snaptide iOS Tes';
+        ui.galleryUrl.value = '';
         ui.targetMaxKB.value = 1000;
         ui.maxWidth.value = 2560;
       }
@@ -568,6 +724,8 @@
         token: ui.uploadToken.value.trim(),
         scriptUrl: ui.scriptUrl.value.trim() || DEFAULT_URL,
         folderId: ui.folderId.value.trim() || DEFAULT_FOLDER,
+        clientName: ui.clientName.value.trim() || 'Snaptide iOS Tes',
+        galleryUrl: ui.galleryUrl.value.trim(),
         targetMaxKB: Number(ui.targetMaxKB.value) || 1000,
         maxWidth: Number(ui.maxWidth.value) || 2560,
       };
@@ -586,6 +744,9 @@
         ? `Siap upload • Folder ${ui.folderId.value.trim().slice(0, 10)}…`
         : 'Tempel UPLOAD_TOKEN di ikon gerigi';
       ui.devSub.textContent = `Otomatis ubah ke JPEG • ${lo}–${hi} KB`;
+      const cname = ui.clientName.value.trim() || 'Snaptide iOS Tes';
+      ui.clientNameDisplay.textContent = cname;
+      ui.qrClientTitle.textContent = cname;
     }
 
     function openSheet(s) {
@@ -596,6 +757,7 @@
       ui.backdrop.classList.remove('open');
       ui.sheetGallery.classList.remove('open');
       ui.sheetSettings.classList.remove('open');
+      ui.sheetQr.classList.remove('open');
     }
 
     ui.btnGallery.addEventListener('click', () => openSheet(ui.sheetGallery));
@@ -814,6 +976,106 @@
     });
     ui.fileInput.addEventListener('change', (e) => handleFiles(e.target.files));
     ui.camInput.addEventListener('change', (e) => handleFiles(e.target.files));
+
+
+    function getGalleryUrl() {
+      const custom = ui.galleryUrl.value.trim();
+      if (custom) return custom;
+      const fid = ui.folderId.value.trim() || DEFAULT_FOLDER;
+      return `https://drive.google.com/drive/folders/${fid}`;
+    }
+
+    function openQrSheet() {
+      const url = getGalleryUrl();
+      const cname = ui.clientName.value.trim() || 'Snaptide iOS Tes';
+      ui.qrClientTitle.textContent = cname;
+      ui.qrUrlText.textContent = url;
+      ui.qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=420x420&margin=12&data=${encodeURIComponent(url)}`;
+      openSheet(ui.sheetQr);
+    }
+
+    ui.btnQr.addEventListener('click', openQrSheet);
+    ui.clientBar.addEventListener('click', () => {
+      openSheet(ui.sheetSettings);
+      setTimeout(() => ui.clientName.focus(), 220);
+    });
+
+    ui.btnCopyQrLink.addEventListener('click', async () => {
+      const url = getGalleryUrl();
+      try {
+        await navigator.clipboard.writeText(url);
+        ui.btnCopyQrLink.textContent = 'Tersalin!';
+        setTimeout(() => { ui.btnCopyQrLink.textContent = 'Salin Link'; }, 1600);
+      } catch {
+        prompt('Salin link galeri ini:', url);
+      }
+    });
+
+    ui.btnOpenGallery.addEventListener('click', () => {
+      window.open(getGalleryUrl(), '_blank', 'noopener');
+    });
+
+    ui.btnSaveQrCard.addEventListener('click', async () => {
+      const url = getGalleryUrl();
+      const cname = ui.clientName.value.trim() || 'Snaptide iOS Tes';
+      const origText = ui.btnSaveQrCard.textContent;
+      ui.btnSaveQrCard.textContent = 'Membuat kartu...';
+      try {
+        const qrSrc = `https://api.qrserver.com/v1/create-qr-code/?size=600x600&margin=16&data=${encodeURIComponent(url)}`;
+        const resp = await fetch(qrSrc);
+        const blob = await resp.blob();
+        const imgUrl = URL.createObjectURL(blob);
+        const qrEl = await new Promise((resolve, reject) => {
+          const im = new Image();
+          im.onload = () => resolve(im);
+          im.onerror = reject;
+          im.src = imgUrl;
+        });
+
+        const c = document.createElement('canvas');
+        c.width = 900;
+        c.height = 1120;
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#F1F5EE';
+        ctx.fillRect(0, 0, c.width, c.height);
+
+        ctx.fillStyle = '#6D9746';
+        ctx.font = '700 28px -apple-system, BlinkMacSystemFont, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('SNAPTIDE', 450, 120);
+
+        ctx.fillStyle = '#1F2A1F';
+        ctx.font = '800 50px -apple-system, BlinkMacSystemFont, sans-serif';
+        ctx.fillText(cname.slice(0, 28), 450, 195);
+
+        ctx.fillStyle = '#FFFFFF';
+        ctx.beginPath();
+        ctx.roundRect(150, 250, 600, 600, 40);
+        ctx.fill();
+        ctx.drawImage(qrEl, 180, 280, 540, 540);
+        URL.revokeObjectURL(imgUrl);
+
+        ctx.fillStyle = '#4B574A';
+        ctx.font = '600 30px -apple-system, BlinkMacSystemFont, sans-serif';
+        ctx.fillText('Scan untuk lihat & unduh foto acara', 450, 930);
+
+        ctx.fillStyle = '#7A8679';
+        ctx.font = '500 20px -apple-system, BlinkMacSystemFont, sans-serif';
+        ctx.fillText(url.slice(0, 58), 450, 990);
+
+        const outBlob = await new Promise((res) => c.toBlob(res, 'image/png'));
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(outBlob);
+        a.download = `QR-${cname.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'snaptide'}.png`;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+        ui.btnSaveQrCard.textContent = 'Kartu tersimpan!';
+        setTimeout(() => { ui.btnSaveQrCard.textContent = origText; }, 1800);
+      } catch {
+        ui.btnSaveQrCard.textContent = origText;
+        alert('Gagal membuat gambar kartu. Gunakan tombol Salin Link atau screenshot QR.');
+      }
+    });
 
     loadCfg();
   </script>
