@@ -125,7 +125,9 @@ h2{font-size:clamp(30px,4.6vw,46px);font-weight:800;margin-bottom:14px}
 @media(max-width:600px){.fg{grid-template-columns:1fr}}
 
 /* Harga */
-.paket{display:grid;gap:18px;grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch}
+.paket{display:grid;gap:16px;grid-template-columns:repeat(5,minmax(0,1fr));align-items:stretch}
+@media(max-width:1180px){.paket{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.paket .rp{font-size:clamp(28px,2.6vw,38px);white-space:nowrap}.paket .rp small{display:block;font-size:14px;margin-top:2px}.paket .tag{white-space:nowrap;font-size:12px}
 @media(max-width:980px){.paket{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:540px){.paket{grid-template-columns:1fr}}
 .pk{position:relative;display:flex;flex-direction:column}
@@ -175,7 +177,7 @@ footer a{color:var(--emasTeks)}
 </style>
 </head>
 <body>
-<div class="info">Coba <b>gratis 7 hari</b> · lalu mulai Rp 300rb per bulan · tanpa kartu kredit</div>
+<div class="info">Coba <b>gratis 7 hari</b> · lalu mulai Rp 50rb per acara · tanpa kartu kredit</div>
 <div class="top"><div class="w">
   <a class="logo" href="#"><img src="logo.svg" alt="">Snaptide</a>
   <nav><a href="#cara">Cara kerja</a><a href="#fitur">Fitur</a><a href="#paket">Harga</a><a href="#faq">Tanya jawab</a><a class="btn u" href="Snaptide.apk" download>Unduh gratis</a></nav>
@@ -189,7 +191,7 @@ footer a{color:var(--emasTeks)}
     <a class="btn u" href="Snaptide.apk" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Unduh aplikasi Android</a>
     <a class="btn d" href="#paket">Lihat harga</a>
   </div>
-  <ul class="cek"><li>Gratis 7 hari</li><li>Foto tersimpan di Drive Anda</li><li>Tamu tanpa install aplikasi</li><li id="ver">Versi 0.9.10</li></ul>
+  <ul class="cek"><li>Gratis 7 hari</li><li>Foto tersimpan di Drive Anda</li><li>Tamu tanpa install aplikasi</li><li id="ver">Versi 0.9.11</li></ul>
 
   <div class="panggung">
     <div class="hp" aria-hidden="true"><div class="layar">
@@ -303,8 +305,9 @@ footer a{color:var(--emasTeks)}
   const semua=['Live ke Google Drive Anda','Galeri tamu lewat QR','Watermark &amp; preset warna'];
   const P=[
     {n:'Coba',rp:'Gratis',s:'',k:'7 hari, semua fitur',t:'',b:'Unduh &amp; coba',href:'Snaptide.apk'},
+    {n:'1 event',rp:'Rp 50rb',s:'/acara',k:'Aktif 2 hari: hari acara + besoknya',t:'Halo, saya mau Snaptide paket 1 event (Rp 50.000). Tanggal acara: …',b:'Pilih 1 event'},
     {n:'1 bulan',rp:'Rp 300rb',s:'/bulan',k:'Bayar bulanan',t:'Halo, saya mau langganan Snaptide paket 1 bulan (Rp 300.000).',b:'Pilih 1 bulan'},
-    {n:'3 bulan',rp:'Rp 800rb',s:'',k:'<span class="hemat">Hemat Rp 100rb</span>',t:'Halo, saya mau langganan Snaptide paket 3 bulan (Rp 800.000).',b:'Pilih 3 bulan',top:'Paling hemat untuk musim nikah'},
+    {n:'3 bulan',rp:'Rp 800rb',s:'',k:'<span class="hemat">Hemat Rp 100rb</span>',t:'Halo, saya mau langganan Snaptide paket 3 bulan (Rp 800.000).',b:'Pilih 3 bulan',top:'Hemat untuk musim nikah'},
     {n:'1 tahun',rp:'Rp 3jt',s:'',k:'<span class="hemat">Hemat Rp 600rb</span>',t:'Halo, saya mau langganan Snaptide paket 1 tahun (Rp 3.000.000).',b:'Pilih 1 tahun'}];
   document.getElementById('paketList').innerHTML=P.map(p=>'<div class="kartu pk'+(p.top?' top3':'')+'">'+(p.top?'<span class="tag">'+p.top+'</span>':'')+'<h3>'+p.n+'</h3><div class="rp">'+p.rp+(p.s?' <small>'+p.s+'</small>':'')+'</div><p class="ket">'+p.k+'</p><ul class="daftar">'+semua.map(x=>'<li>'+x+'</li>').join('')+'</ul><a class="btn '+(p.top?'u':'d')+'" href="'+(p.href||wa(p.t))+'"'+(p.href?' download':'')+'>'+p.b+'</a></div>').join('');
 
